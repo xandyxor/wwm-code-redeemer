@@ -32,6 +32,13 @@ public static class RedeemNative {
     [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr h, uint flag);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr h);
+    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h,int command);
+    public static void ShowInterface(IntPtr window) {
+        if(!IsWindow(window)) throw new InvalidOperationException("主視窗尚未建立。");
+        // A hidden process startup can override the first ShowWindow request.
+        ShowWindow(window,9);
+        ShowWindow(window,5);
+    }
     [DllImport("user32.dll", EntryPoint="GetClientRect")] static extern bool NativeGetClientRect(IntPtr h, out RECT r);
     [DllImport("user32.dll", EntryPoint="ScreenToClient")] static extern bool NativeScreenToClient(IntPtr h, ref POINT p);
     [DllImport("user32.dll", EntryPoint="ClientToScreen")] static extern bool NativeClientToScreen(IntPtr h, ref POINT p);

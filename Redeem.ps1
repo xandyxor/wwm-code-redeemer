@@ -66,7 +66,7 @@ $script:finishReason = ''
 $script:closeDeadline = [datetime]::MinValue
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = '燕雲十六聲｜序號兌換助手 v1.9'
+$form.Text = '燕雲十六聲｜序號兌換助手 v1.10'
 $form.ClientSize = New-Object System.Drawing.Size(800, 660)
 $form.StartPosition = 'CenterScreen'
 $form.FormBorderStyle = 'FixedSingle'
@@ -553,6 +553,9 @@ $timer.Interval=25
 $timer.Add_Tick({ try { Invoke-Tick } catch { Stop-Run "已暫停：$($_.Exception.GetBaseException().Message)" } })
 $form.Add_Shown({
     if (!$SelfTest) {
+        [RedeemNative]::ShowInterface($form.Handle)
+        $form.BringToFront(); $form.Activate()
+        if (Get-Command Write-LaunchLog -ErrorAction SilentlyContinue) { Write-LaunchLog 'Main interface shown.' }
         try { Initialize-Hotkeys }
         catch { Write-Log "無法啟用全域熱鍵：$($_.Exception.GetBaseException().Message)。請使用免按鍵校準與開始按鈕。" }
     }
